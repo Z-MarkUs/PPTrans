@@ -222,7 +222,7 @@ def _inspect_qa_fixture(checker: ModuleType, path: Path) -> tuple[str, ...]:
 
 def _case_study_sdist_fixture(tmp_path: Path, mutation: str | None = None) -> Path:
     fixture_root = tmp_path / f"case-study-fixture-{mutation or 'valid'}"
-    qa_relative = Path("docs/qa/2026-10-29-case-study.json")
+    qa_relative = Path("docs/qa/2026-12-26-case-study.json")
     qa_path = fixture_root / qa_relative
     qa_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(REPO_ROOT / qa_relative, qa_path)
@@ -417,7 +417,7 @@ def test_source_distribution_policy_requires_deterministic_showcase_artifacts(  
     builder._validate_pdf(payload)
 
     def set_case_study_identifier(writer: PdfWriter) -> None:
-        writer._ID = ArrayObject(
+        writer._file_identifiers = ArrayObject(
             [
                 ByteStringObject(builder.EXPECTED_PDF_ID_BYTES),
                 ByteStringObject(builder.EXPECTED_PDF_ID_BYTES),
@@ -530,7 +530,7 @@ def test_source_distribution_policy_requires_deterministic_showcase_artifacts(  
 
     identifier_writer = PdfWriter()
     identifier_writer.clone_document_from_reader(PdfReader(io.BytesIO(payload), strict=True))
-    identifier_writer._ID = ArrayObject(
+    identifier_writer._file_identifiers = ArrayObject(
         [ByteStringObject(b"private-applicant-id-a"), ByteStringObject(b"private-applicant-id-b")]
     )
     with pytest.raises(ValueError, match="trailer ID differs"):

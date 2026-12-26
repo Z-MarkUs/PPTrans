@@ -71,7 +71,7 @@ dev = [
     "pytest-cov>=7.1.0,<8",
     "pytest-socket>=0.8.1,<1",
     "python-pptx>=1.0.2,<2",
-    "pypdf>=6.19.0,<7",
+    "pypdf>=7.4.2,<8",
     "reportlab==5.0.1",
     "ruff>=0.16.8,<1",
     "twine>=7.0.0,<8",

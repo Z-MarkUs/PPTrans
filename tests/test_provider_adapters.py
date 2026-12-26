@@ -89,7 +89,11 @@ def _payload(text: str = "Bonjour") -> dict[str, object]:
 def _sdk_response(status_code: int) -> SimpleNamespace:
     return SimpleNamespace(
         status_code=status_code,
-        request=SimpleNamespace(method="POST", url="https://provider.invalid/v1/translate"),
+        request=SimpleNamespace(
+            method="POST", url="https://provider.invalid/v1/translate", headers={}
+        ),
+        history=[],
+        next_request=None,
         headers={},
     )
 
